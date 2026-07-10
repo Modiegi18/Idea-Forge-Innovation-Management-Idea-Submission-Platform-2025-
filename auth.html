@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - IdeaForge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .password-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-input-wrapper input {
+            flex: 1;
+            padding-right: 45px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+            padding: 8px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Logo -->
+            <div class="auth-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    <div class="logo-icon">💡</div>
+                    <span style="background: var(--gradient-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">IdeaForge</span>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="auth-header">
+                    <h2 class="auth-title">Welcome Back</h2>
+                    <p class="auth-subtitle">Sign in to continue your innovation journey</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="loginEmail" name="email" class="form-input" required placeholder="your.email@eduvos.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="loginPassword" name="password" class="form-input" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+
+                <p style="text-align: center; color: var(--text-light);">
+                    Don't have an account? 
+                    <a href="#" id="showRegister" style="color: var(--primary-orange); text-decoration: none; font-weight: 600;">Create Account</a>
+                </p>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="auth-header">
+                    <h2 class="auth-title">Join IdeaForge</h2>
+                    <p class="auth-subtitle">Start your innovation journey today</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">
+                            <i class="fas fa-user"></i> First Name
+                        </label>
+                        <input type="text" id="firstName" name="firstName" class="form-input" required placeholder="John">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">
+                            <i class="fas fa-user"></i> Last Name
+                        </label>
+                        <input type="text" id="lastName" name="lastName" class="form-input" required placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="registerEmail" name="email" class="form-input" required placeholder="john.doe@eduvos.com">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="userType" class="form-label">
+                            <i class="fas fa-id-badge"></i> Role
+                        </label>
+                        <select id="userType" name="userType" class="form-select" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campus" class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Campus
+                        </label>
+                        <select id="campus" name="campus" class="form-select" required>
+                            <option value="">Select Campus</option>
+                            <option value="Midrand Campus">Midrand Campus</option>
+                            <option value="Pretoria Campus">Pretoria Campus</option>
+                            <option value="Bedfordview Campus">Bedfordview Campus</option>
+                            <option value="Vanderbijlpark Campus">Vanderbijlpark Campus</option>
+                            <option value="Bloemfontein Campus">Bloemfontein Campus</option>
+                            <option value="Cape Town – Mowbray Campus">Cape Town – Mowbray Campus</option>
+                            <option value="Cape Town – Tyger Valley Campus">Cape Town – Tyger Valley Campus</option>
+                            <option value="Durban (Umhlanga) Campus">Durban (Umhlanga) Campus</option>
+                            <option value="Mbombela (Nelspruit) Campus">Mbombela (Nelspruit) Campus</option>
+                            <option value="East London Campus">East London Campus</option>
+                            <option value="Nelson Mandela Bay (Port Elizabeth) Campus">Nelson Mandela Bay (Port Elizabeth) Campus</option>
+                            <option value="Potchefstroom Campus">Potchefstroom Campus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="registerPassword" name="password" class="form-input" required placeholder="Create a secure password" minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePassword('registerPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required placeholder="Confirm your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+
+                <p style="text-align: center; color: var(--text-light);">
+                    Already have an account? 
+                    <a href="#" id="showLogin" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">Sign In</a>
+                </p>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="celebration" style="display: none;">
+                <i class="fas fa-rocket celebration-icon"></i>
+                <h3 class="celebration-title">Welcome to IdeaForge!</h3>
+                <p class="celebration-message">Your innovation journey starts now. Get ready to transform ideas into reality!</p>
+                <button id="continueBtn" class="btn" style="background: white; color: var(--primary-orange); margin-top: 1.5rem; font-weight: 700;">
+                    <i class="fas fa-arrow-right"></i> Continue to Dashboard
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" style="display: none; text-align: center; padding: 2rem;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid var(--medium-gray); border-top: 4px solid var(--primary-orange); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 1rem; color: var(--text-light);">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error/Success Notifications -->
+    <div id="notification" class="notification" style="display: none;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i id="notificationIcon" class="fas fa-info-circle"></i>
+            <span id="notificationMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Form switching
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const successMessage = document.getElementById('successMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        document.getElementById('showRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+
+        document.getElementById('showLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notificationIcon');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            };
+            
+            icon.className = icons[type] || icons.info;
+            messageEl.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show celebration
+        function showCelebration() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+            successMessage.style.display = 'block';
+            createConfetti();
+        }
+
+        // Confetti effect
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                createConfettiPiece();
+            }
+        }
+
+        function createConfettiPiece() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.top = '-10px';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = ['#ff6b35', '#4285f4', '#ff9800', '#1a365d'][Math.floor(Math.random() * 4)];
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            
+            const animation = confetti.animate([
+                { transform: 'translateY(-10px) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => confetti.remove();
+        }
+
+        // Form submissions
+        // In the loginForm submit event, update the success handler:
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(loginForm);
+            
+            try {
+                loadingSpinner.style.display = 'block';
+                loginForm.style.display = 'none';
+                
+                const response = await fetch('auth_handler.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        action: 'login',
+                        email: formData.get('email'),
+                        password: formData.get('password')
+                    })
+                });
+                
+                const result = await response.json();
+                loadingSpinner.style.display = 'none';
+                
+                if (result.success) {
+                    // Check if admin
+                    if (result.is_admin || (result.user && result.user.type === 'admin')) {
+                        window.location.href = 'admin/index.php';
+                    } else {
+                        showCelebration();
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.php';
+                        }, 3000);
+                    }
+                } else {
+                    loginForm.style.display = 'block';
+                    showNotification(result.message || 'Login failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                loadingSpinner.style.display = 'none';
+                loginForm.style.display = 'block';
+                showNotification('An error occurred. Please try again.', 'error');
+            }
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(registerForm);
+            
+            if (formData.get('password') !== formData.get('confirmPassword')) {
+                showNotification('Passwords do not match.', 'error');
+                return;
+            }
+            
+            try {
+                loadingSpinner.style.display = 'block';
+                registerForm.style.display = 'none';
+                
+                const response = await fetch('auth_handler.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        action: 'register',
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        email: formData.get('email'),
+                        password: formData.get('password'),
+                        userType: formData.get('userType'),
+                        campus: formData.get('campus')
+                    })
+                });
+                
+                const result = await response.json();
+                loadingSpinner.style.display = 'none';
+                
+                if (result.success) {
+                    showCelebration();
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.php';
+                    }, 3000);
+                } else {
+                    registerForm.style.display = 'block';
+                    showNotification(result.message || 'Registration failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                loadingSpinner.style.display = 'none';
+                registerForm.style.display = 'block';
+                showNotification('An error occurred. Please try again.', 'error');
+            }
+        });
+
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            window.location.href = 'dashboard.php';
+        });
+
+        // Password confirmation validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.style.borderColor = 'var(--error)';
+            } else {
+                this.style.borderColor = 'var(--medium-gray)';
+            }
+        });
+    </script>
+</body>
+</html>
